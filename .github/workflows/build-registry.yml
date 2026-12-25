@@ -15,9 +15,49 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Generate registry.json
+      - name: Generate and publish registry.json
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OWNER: itsVentie
         run: |
           python3 - <<'EOF'
+          import json
+          import os
+          import urllib.request
+
+          owner = os.environ["OWNER"]
+          token = os.environ.get("GH_TOKEN", "")
+          headers = {
+              "User-Agent": "Kiosqq-Registry-Builder",
+              "Accept": "application/vnd.github+json",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          req = urllib.request.Request(
+              f"https://api.github.com/users/{owner}/repos?per_page=100",
+              headers=headers,
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              repos = json.loads(resp.read().decode("utf-8"))
+
+          apps = [
+              {
+                  "name": r["name"],
+                  "full_name": r["full_name"],
+                  "description": r.get("description") or "",
+                  "html_url": r["html_url"],
+              }
+              for r in repos
+              if not r.get("fork")
+          ]
+
+          with open("registry.json", "w", encoding="utf-8") as f:
+              json.dump({"version": 1, "apps": apps}, f, ensure_ascii=False, indent=2)
+          EOF
+
+          if gh release view registry-latest >/dev/null 2>&1; then
+            gh release upload registry-latest registry.json --clobber
+          else
+            gh release create registry-latest registry.json --title "Registry Latest" --notes "Automated Kiosqq registry manifest"
+          fi

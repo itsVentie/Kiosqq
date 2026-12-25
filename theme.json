@@ -1,0 +1,22 @@
+{
+  "bg_app": { "r": 17, "g": 18, "b": 21 },
+  "bg_panel": { "r": 23, "g": 24, "b": 28 },
+  "bg_card": { "r": 30, "g": 32, "b": 37 },
+  "bg_card_installed": { "r": 62, "g": 76, "b": 96 },
+  "bg_card_update": { "r": 58, "g": 106, "b": 86 },
+  "border_card": { "r": 54, "g": 58, "b": 66 },
+  "accent": { "r": 76, "g": 88, "b": 106 },
+  "accent_hover": { "r": 102, "g": 118, "b": 140 },
+  "text_primary": { "r": 244, "g": 246, "b": 250 },
+  "text_secondary": { "r": 196, "g": 202, "b": 212 },
+  "text_muted": { "r": 146, "g": 153, "b": 166 },
+  "card_radius": 4.0,
+  "button_radius": 3.0,
+  "card_max_width": 960.0,
+  "heading_size": 18.0,
+  "body_size": 13.5,
+  "button_size": 13.0,
+  "small_size": 12.0,
+  "font_path": null,
+  "mono_font_path": null
+}

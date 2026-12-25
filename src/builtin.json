@@ -1,0 +1,32 @@
+{
+  "categories": [
+    "Widgets",
+    "templates",
+    "Apps",
+    "Tools"
+  ],
+  "apps": [
+    {
+      "id": "latch",
+      "name": "Latch",
+      "category": "Tools",
+      "version": "1.0.0",
+      "description": "Hybrid post-quantum proxy",
+      "url": "",
+      "sha256": "",
+      "executable": "latch.exe",
+      "icon": null
+    },
+    {
+      "id": "marrow",
+      "name": "Marrow",
+      "category": "Apps",
+      "version": "0.4.2",
+      "description": "Zero-trust Messenger",
+      "url": "",
+      "sha256": "",
+      "executable": "marrow.exe",
+      "icon": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+/dist/
+/release-v0.1.0/
+*.zip
+*.exe
+/target/
